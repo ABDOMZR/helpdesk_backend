@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "PC très lent",
+      "priority": "HIGH",
+      "createdBy": "{{userId}}",
+      "category": "{{categoryId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      pm.test("j.createdBy.name = Sara", () => pm.expect(j.createdBy.name).to.eql("Sara"));
+      pm.test("category lisible", () => pm.expect(j.category.name).to.be.a("string"));
+      pm.test("j.assignedTo = None", () => pm.expect(j.assignedTo).to.eql(null));
+      pm.collectionVariables.set("ticketId2", j._id);
+    language: text/javascript
+order: 7000

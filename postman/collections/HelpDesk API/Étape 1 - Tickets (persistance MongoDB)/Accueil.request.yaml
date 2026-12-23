@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("j.name = HelpDesk API", () => pm.expect(j.name).to.eql("HelpDesk API"));
+    language: text/javascript
+order: 1000

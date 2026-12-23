@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "PC lent",
+      "priority": "HIGH",
+      "createdBy": "Sara"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      pm.test("_id généré", () => pm.expect(j._id).to.be.a("string"));
+      pm.test("j.status = OPEN", () => pm.expect(j.status).to.eql("OPEN"));
+      pm.collectionVariables.set("ticketId", j._id);
+    language: text/javascript
+order: 2000

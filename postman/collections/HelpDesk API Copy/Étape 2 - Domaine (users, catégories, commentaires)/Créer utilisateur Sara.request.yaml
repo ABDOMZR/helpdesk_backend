@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Sara",
+      "email": "{{emailSara}}"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      pm.collectionVariables.set("emailSara", `sara${Date.now()}@isga.ma`);
+      pm.collectionVariables.set("emailYassine", `yassine${Date.now()}@isga.ma`);
+      pm.collectionVariables.set("catName", `Matériel ${Date.now()}`);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      pm.collectionVariables.set("userId", j._id);
+    language: text/javascript
+order: 1000

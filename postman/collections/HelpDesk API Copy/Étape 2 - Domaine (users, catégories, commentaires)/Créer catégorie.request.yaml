@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/api/categories"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{catName}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      pm.collectionVariables.set("categoryId", j._id);
+    language: text/javascript
+order: 5000

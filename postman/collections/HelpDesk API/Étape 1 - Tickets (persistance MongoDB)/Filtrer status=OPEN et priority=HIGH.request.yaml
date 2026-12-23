@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets?status=OPEN&priority=HIGH"
+method: GET
+headers:
+  Content-Type: application/json
+queryParams:
+  status: OPEN
+  priority: HIGH
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("filtres combinés", () => pm.expect(j.every(t => t.status === "OPEN" && t.priority === "HIGH")).to.be.true);
+    language: text/javascript
+order: 7000

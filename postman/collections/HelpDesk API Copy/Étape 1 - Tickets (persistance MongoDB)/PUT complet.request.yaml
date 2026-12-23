@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets/{{ticketId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "PC lent (modifié)",
+      "description": "Redémarrage nécessaire",
+      "status": "IN_PROGRESS",
+      "priority": "MEDIUM",
+      "createdBy": "Sara"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("j.status = IN_PROGRESS", () => pm.expect(j.status).to.eql("IN_PROGRESS"));
+      pm.test("j.title = PC lent (modifié)", () => pm.expect(j.title).to.eql("PC lent (modifié)"));
+    language: text/javascript
+order: 11000

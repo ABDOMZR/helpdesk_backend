@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets/{{ticketId2}}/comments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "Je regarde",
+      "author": "{{userId2}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json();
+      pm.test("j.author.name = Yassine", () => pm.expect(j.author.name).to.eql("Yassine"));
+    language: text/javascript
+order: 13000

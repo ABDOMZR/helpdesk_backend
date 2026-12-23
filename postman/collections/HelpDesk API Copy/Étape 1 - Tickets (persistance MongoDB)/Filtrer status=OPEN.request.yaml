@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets?status=OPEN"
+method: GET
+headers:
+  Content-Type: application/json
+queryParams:
+  status: OPEN
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("tous OPEN", () => pm.expect(j.every(t => t.status === "OPEN")).to.be.true);
+    language: text/javascript
+order: 6000

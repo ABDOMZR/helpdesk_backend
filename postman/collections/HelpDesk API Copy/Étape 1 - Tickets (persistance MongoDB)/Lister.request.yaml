@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("contient le ticket créé", () => pm.expect(j.some(t => t._id === pm.collectionVariables.get("ticketId"))).to.be.true);
+    language: text/javascript
+order: 5000

@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/tickets/{{ticketId2}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "PC très lent",
+      "status": "IN_PROGRESS",
+      "priority": "HIGH",
+      "createdBy": "{{userId}}",
+      "category": "{{categoryId}}",
+      "assignedTo": "{{userId2}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 200", () => pm.response.to.have.status(200));
+      const j = pm.response.json();
+      pm.test("j.assignedTo.name = Yassine", () => pm.expect(j.assignedTo.name).to.eql("Yassine"));
+    language: text/javascript
+order: 11000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/abc"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Statut 404", () => pm.response.to.have.status(404));
+      const j = pm.response.json();
+      pm.test("j.message = Route introuvable", () => pm.expect(j.message).to.eql("Route introuvable"));
+    language: text/javascript
+order: 18000
