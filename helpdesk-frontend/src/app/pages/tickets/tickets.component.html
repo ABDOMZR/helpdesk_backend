@@ -1,0 +1,16 @@
+<h1>Liste des tickets</h1>
+@if (loading()) {
+  <p>Chargement…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  @for (ticket of tickets(); track ticket._id) {
+    <article>
+      <h2>{{ ticket.title }}</h2>
+      <p>{{ ticket.status }} · {{ ticket.priority }}</p>
+      <p>Créé par : {{ ticket.createdBy?.name ?? 'Inconnu' }}</p>
+    </article>
+  } @empty {
+    <p>Aucun ticket</p>
+  }
+}

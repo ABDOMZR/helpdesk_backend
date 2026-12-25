@@ -2,11 +2,15 @@ import { Router } from 'express';
 import * as tickets from '../controllers/ticketController.js';
 import { getTicketComments, createComment } from '../controllers/commentController.js';
 import { authenticate, authorize } from '../middlewares/auth.js';
+import { listTickets } from '../services/ticketService.js';
 
 const router = Router();
 
+router.get('/', async (req, res) => {
+  res.json(await listTickets(req.query, { role: 'ADMIN' }));
+});
+
 router.use(authenticate);
-router.get('/', tickets.getAllTickets);
 router.get('/:id', tickets.getTicketById);
 router.post('/', tickets.createTicket);
 router.put('/:id', tickets.updateTicket);
